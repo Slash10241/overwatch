@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overwatch: drone security analyst</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%234ea3f5'/%3E%3Cpath d='M9 9l14 14m0-14L9 23' stroke='%2310151b' stroke-width='4'/%3E%3C/svg%3E"><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div class="brand"><b>Overwatch</b><span>Drone security analyst</span></div>
+<nav id="tabs"><button data-s="night">Simulated day</button><button data-s="video">Real drone footage</button><button data-s="console">Live console</button><button data-s="how">How it performs</button></nav></header>
+<main id="scene">
+ <p id="summary"></p>
+ <section id="console" hidden>
+  <h2>Send the agent a frame</h2>
+  <div class="row presets" id="presets"><span class="mut">Scenarios:</span></div>
+  <form id="inj" class="row"><input id="itime" value="23:50" size="5" aria-label="Time" pattern="\d{1,2}:\d{2}" required><select id="izone" aria-label="Zone"></select><input id="itext" class="grow" aria-label="Frame description" placeholder="person in dark hoodie standing by the keypad" maxlength="500" required><button class="pri">Send frame</button><button type="button" id="reset">Reset</button></form>
+  <p id="parsed" class="mut" aria-live="polite">Describe what the camera sees in plain words. The agent remembers earlier frames.</p>
+ </section>
+ <div class="grid">
+  <section class="stage"><div id="view"><img id="img" alt="Drone frame" hidden><canvas id="ov"></canvas><svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Site map"></svg></div>
+   <div class="row ctl"><button id="play" class="pri">Play</button><input type="range" id="seek" min="0" value="0" class="grow" aria-label="Frame"><select id="speed" aria-label="Speed"><option value="1">1x</option><option value="3" selected>3x</option><option value="10">10x</option></select></div>
+   <div id="tele" class="tele"></div><p id="ftext"></p><p id="cap" class="cap"></p></section>
+  <section class="alerts"><h2>Alerts <span id="na" class="mut"></span></h2><div id="alerts"></div></section>
+ </div>
+ <section id="tl"><h2>What the drone actually saw</h2><p class="mut">Bars show when each zone was in view. Gaps mean nobody looked, so the agent makes no claim about them. Markers are alerts; click one to open it.</p><div id="lanes"></div></section>
+ <div class="grid two">
+  <section><h2>Ask the agent</h2><div id="chat" aria-live="polite"></div><div class="row presets" id="sugg"></div><form id="ask" class="row"><input id="q" class="grow" aria-label="Question" placeholder="Ask about objects, times, zones or alerts" maxlength="400"><button class="pri">Ask</button></form></section>
+  <section><h2>Log</h2><div id="log" class="scroll"></div></section>
+ </div>
+ <section><h2>Frame index</h2><form id="find" class="row"><input id="fq" class="grow" aria-label="Search text" placeholder="Search descriptions"><select id="fk" aria-label="Object"><option value="">Any object</option><option value="person">People</option><option value="vehicle">Vehicles</option><option value="truck">Trucks</option><option value="van">Vans</option><option value="car">Cars</option><option value="fire">Fire or smoke</option><option value="animal">Animals</option></select><select id="fz" aria-label="Zone"></select><input id="f0" placeholder="From 22:00" size="11" aria-label="From time"><input id="f1" placeholder="To 02:00" size="11" aria-label="To time"><button class="pri">Search</button></form><p id="fn" class="mut"></p><div id="res" class="scroll"></div></section>
+ <section id="tune"><h2>Alert rules</h2><p class="mut">Change a threshold and the agent replays every frame from the start.</p><form id="params" class="row"></form><table id="rules"></table></section>
+</main>
+<main id="how" hidden></main>
+<footer>Footage: MEVA UAV drop 01, Kitware Inc. / IARPA, <a href="https://mevadata.org">mevadata.org</a>, CC BY 4.0, resized and annotated. The simulated property is fictional.</footer>
+<script src="/static/app.js"></script></body></html>
